@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Computation Lab &#183; Elise Lee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="enter.css">
+<link rel="preload" as="image" href="img/first.jpg">
+<link rel="preload" as="image" href="img/desk.jpg">
+</head>
+<body class="cinema">
+
+  <div class="stage" id="stage">
+
+    <video class="film" id="film" poster="img/first.jpg"
+           muted playsinline preload="auto">
+      <source src="video/enter.webm" type="video/webm">
+      <source src="video/enter.mp4" type="video/mp4">
+    </video>
+
+    <div class="plate">
+      <div class="screenfit">
+        <!-- the site lives in here: moving between projects changes
+             what is on the monitor and nothing else -->
+        <iframe id="screen" title="the screen on the desk"></iframe>
+      </div>
+    </div>
+
+    <div class="grain"></div>
+    <div class="vignette"></div>
+
+    <button class="skip" id="skip">Skip</button>
+
+    <div class="hint" id="hint">
+      <h1>Somebody is awake up there.</h1>
+      <p>Every lit window is a whole life you will never know about.<br>
+      One of them is mine.</p>
+      <span class="arrow">Come up</span>
+    </div>
+
+  </div>
+
+<script src="enter.js"></script>
+</body>
+</html>

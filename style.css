@@ -1,0 +1,180 @@
+/* ==========================================================
+   style.css — what is on the monitor
+
+   This is the page that loads inside the frame on the screen.
+   It is laid out at 1280 x 588 and scaled down onto the monitor
+   in the photograph, so sizes here are screen sizes, not page
+   sizes. On a phone the frame is the whole window instead and
+   the layout stacks.
+   ========================================================== */
+
+:root {
+  --paper: #ffffff;
+  --ink:   #111111;
+  --grey:  #8c8c8c;
+  --rule:  #e2e2de;
+  --stage: #1b1b19;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+a { color: inherit; }
+
+.site {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: var(--paper);
+  overflow: hidden;
+  animation: wake .22s ease both;
+}
+
+@keyframes wake { from { opacity: .35 } to { opacity: 1 } }
+
+/* ---------- the left column ---------- */
+
+.rail {
+  width: 292px;
+  flex: none;
+  height: 100%;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.rail-id {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--grey);
+  padding: 18px 24px 16px;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+
+.rail-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rail-nav a {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.85;
+  letter-spacing: .04em;
+  color: var(--grey);
+  text-decoration: none;
+}
+
+.rail-nav a:hover { color: var(--ink); }
+
+.rail-nav a.on {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rail-text { margin-top: auto; padding: 22px 24px 0; }
+
+.rail-text h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+
+.rail-text p {
+  margin: 0 0 9px;
+  font-size: 12px;
+  line-height: 1.46;
+  font-weight: 500;
+  max-width: 33ch;
+}
+
+.rail-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+  color: var(--grey);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rail-link:hover { color: var(--ink); }
+
+/* ---------- the showcase ---------- */
+
+.show {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  background: var(--stage);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.show.photo { background-size: cover; background-position: center; }
+
+#holder {
+  position: absolute;
+  inset: 0;
+  padding: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the canvas is sized by screen.js, which keeps its ratio */
+#holder canvas { display: block; }
+
+/* ==========================================================
+   a phone: the frame is the whole window, so the two columns
+   become one and the page scrolls
+   ========================================================== */
+
+@media (max-width: 860px) {
+  body { overflow: auto; }
+
+  .site {
+    position: static;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .rail {
+    width: 100%;
+    height: auto;
+    order: 2;
+    padding: 0 0 36px;
+    overflow: visible;
+  }
+
+  .rail-text { margin-top: 0; padding-top: 26px; }
+  .rail-text h1 { font-size: clamp(26px, 8vw, 36px); }
+  .rail-text p { font-size: 15px; max-width: none; }
+  .rail-nav a, .rail-id { font-size: 14px; }
+
+  .show { order: 1; height: 58vh; min-height: 280px; }
+  #holder { padding: 16px; }
+}

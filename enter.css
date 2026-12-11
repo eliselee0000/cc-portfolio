@@ -1,0 +1,227 @@
+/* ==========================================================
+   enter.css — the room
+
+   The front page plays one three second shot: the street, up to
+   my window, through the glass, and on to the monitor. The shot
+   ends framed square on the screen, and the still of that last
+   frame stays as the background. The monitor holds a frame, and
+   only what is in that frame changes from then on.
+   ========================================================== */
+
+html, body { height: 100%; }
+
+body.cinema {
+  margin: 0;
+  overflow: hidden;
+  background: #0a0806;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0806;
+  cursor: pointer;
+}
+
+body.landed .stage { cursor: default; }
+
+/* the film, cropped to cover the window exactly as .plate is */
+.film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* the last frame, laid out at 16:9 and cropped to cover. Anything
+   positioned inside .plate is in true picture coordinates. */
+.plate {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width:  max(100vw, calc(100vh * 16 / 9));
+  height: max(100vh, calc(100vw * 9 / 16));
+  background-image: url("img/desk.jpg");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+body.landed .plate { opacity: 1; }
+
+/* ----------------------------------------------------------
+   the live screen, sitting exactly on the monitor panel
+   ---------------------------------------------------------- */
+
+.screenfit {
+  position: absolute;
+  left: 6.953%;
+  top: 14.861%;
+  width: 85.86%;
+  height: 70.14%;
+  overflow: hidden;
+  background: #fff;
+  opacity: 0;
+  transition: opacity .45s ease .15s;
+}
+
+body.landed .screenfit { opacity: 1; }
+
+/* the frame the site lives in: laid out at 1280 x 588 and scaled
+   onto the panel by enter.js */
+#screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  display: block;
+  transform-origin: 0 0;
+  background: #fff;
+}
+
+/* ----------------------------------------------------------
+   overlays
+   ---------------------------------------------------------- */
+
+.grain {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='.5'/></svg>");
+  animation: grainmove .9s steps(3) infinite;
+}
+
+@keyframes grainmove {
+  0%   { transform: translate(0,0); }
+  33%  { transform: translate(-2%, 1%); }
+  66%  { transform: translate(1%, -2%); }
+  100% { transform: translate(0,0); }
+}
+
+.vignette {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(118% 92% at 50% 50%, transparent 52%, rgba(0,0,0,.45) 100%);
+}
+
+/* ---------- words over the first frame ---------- */
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  width: min(90vw, 620px);
+  text-align: center;
+  z-index: 6;
+  transition: opacity .4s;
+}
+
+.hint::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 160%; height: 460%;
+  background: radial-gradient(58% 50% at 50% 50%, rgba(8,6,4,.9), transparent 74%);
+  z-index: -1;
+}
+
+.hint h1 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 3.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -.035em;
+  color: #f6f4f0;
+}
+
+.hint p {
+  margin: 0 0 18px;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .07em;
+  line-height: 1.8;
+  color: #b9b4ab;
+}
+
+.hint .arrow {
+  display: inline-block;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: #f6f4f0;
+  border: 1px solid rgba(255,255,255,.4);
+  padding: 9px 20px;
+}
+
+.stage:hover .hint .arrow { background: rgba(255,255,255,.1); }
+
+body.moving .hint { opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+
+.skip {
+  position: absolute;
+  right: 20px; top: 20px;
+  z-index: 7;
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: #cdc8bf;
+  background: rgba(0,0,0,.4);
+  border: 1px solid rgba(255,255,255,.18);
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+.skip:hover { color: #fff; border-color: rgba(255,255,255,.45); }
+
+body.landed .hint, body.landed .skip { opacity: 0; pointer-events: none; }
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  .film { display: none; }
+  .plate, .screenfit { opacity: 1 !important; }
+  .hint, .skip { display: none; }
+}
+
+/* ==========================================================
+   a phone: the monitor is wider than the screen, so the room is
+   dropped and the site fills the window
+   ========================================================== */
+
+@media (max-width: 860px) {
+  body.cinema { background: #fff; }
+  .film, .grain, .vignette, .hint, .skip { display: none !important; }
+
+  /* the plate stays, because the screen sits inside it; it just
+     stops being a photograph and becomes the whole window */
+  .plate {
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    transform: none;
+    background: none;
+    opacity: 1 !important;
+    transition: none;
+  }
+
+  .screenfit {
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    opacity: 1 !important;
+    transition: none;
+  }
+
+  #screen {
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+}
